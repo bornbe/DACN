@@ -201,11 +201,17 @@
             <div id="modalCweOwasp" class="fw-semibold">-</div>
           </div>
           <div class="col-md-12">
-            <div class="text-muted small fw-semibold">Payload kiểm thử đã gửi</div>
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <div class="text-muted small fw-semibold">Payload kiểm thử đã gửi</div>
+              <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="copyFindingField('modalPayload', this)">Copy</button>
+            </div>
             <pre id="modalPayload" class="finding-code-block mb-0">-</pre>
           </div>
           <div class="col-md-12">
-            <div class="text-muted small fw-semibold">Bằng chứng kỹ thuật (Evidence)</div>
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <div class="text-muted small fw-semibold">Bằng chứng kỹ thuật (Evidence)</div>
+              <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="copyFindingField('modalEvidence', this)">Copy</button>
+            </div>
             <pre id="modalEvidence" class="finding-code-block mb-0">-</pre>
           </div>
           <div class="col-md-12">

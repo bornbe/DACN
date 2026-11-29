@@ -6,11 +6,11 @@
 
   const SEVERITY_KEYS = ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"];
   const SEVERITY_COLORS = {
-    CRITICAL: "#8e0000",
-    HIGH: "#d9534f",
-    MEDIUM: "#f0ad4e",
-    LOW: "#0dcaf0",
-    INFO: "#6c757d",
+    CRITICAL: "#d11149",
+    HIGH: "#e8590c",
+    MEDIUM: "#c98a00",
+    LOW: "#2e86de",
+    INFO: "#7a8699",
   };
 
   const chartInstances = {};
@@ -43,11 +43,11 @@
     SEVERITY_KEYS.forEach(function (label, index) {
       const count = values[index];
       const y = 12 + index * rowHeight;
-      ctx.fillStyle = "#1f2937";
+      ctx.fillStyle = "#94a3b8";
       ctx.fillText(label, 8, y + 14);
 
       const barWidth = total > 0 ? Math.max(Math.round((count / total) * maxBarWidth), count > 0 ? 6 : 0) : 0;
-      ctx.fillStyle = "#e5e7eb";
+      ctx.fillStyle = "rgba(148,163,184,0.22)";
       ctx.fillRect(85, y + 3, maxBarWidth, 14);
 
       if (barWidth > 0) {
@@ -55,7 +55,7 @@
         ctx.fillRect(85, y + 3, barWidth, 14);
       }
 
-      ctx.fillStyle = "#111827";
+      ctx.fillStyle = "#94a3b8";
       ctx.fillText(String(count), 92 + maxBarWidth, y + 14);
     });
   }
