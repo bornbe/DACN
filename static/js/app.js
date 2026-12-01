@@ -1058,10 +1058,26 @@
     setField("modalVulnTitle", finding.vuln_type || finding.vuln_name || "Vulnerability Finding");
     setField("modalTargetUrl", finding.target_url);
     setField("modalParameter", finding.param || finding.parameter || "-");
-    setField(
-      "modalCweOwasp",
-      (finding.cwe_id || "-") + " / " + (finding.owasp_category || "-")
-    );
+    (function () {
+      var cweEl = document.getElementById("modalCweOwasp");
+      if (!cweEl) {
+        return;
+      }
+      cweEl.textContent = "";
+      var cwe = finding.cwe_id || "";
+      var m = String(cwe).match(/(\d+)/);
+      if (m) {
+        var a = document.createElement("a");
+        a.href = "https://cwe.mitre.org/data/definitions/" + m[1] + ".html";
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = cwe;
+        cweEl.appendChild(a);
+      } else {
+        cweEl.appendChild(document.createTextNode(cwe || "-"));
+      }
+      cweEl.appendChild(document.createTextNode(" / " + (finding.owasp_category || "-")));
+    })();
     setField("modalPayload", finding.payload || "-");
     setField("modalEvidence", finding.evidence || "-");
     setField("modalRemediation", finding.remediation || "-");
